@@ -12,4 +12,3 @@
 | [ren-jun-fa-shi.html](ren-jun-fa-shi.html) | 仁俊法師 · 破我法，立佛法，八個階段的生平與佛法深義。 |
 | [zen-master.html](zen-master.html) | 禪宗祖師尋蹤，法脈導覽。 |
 | [zen-master-life.html](zen-master-life.html) | 禪宗祖師尋蹤，祖師生平。 |
-| [buddha-master.html](buddha-master.html) | 禪宗祖師尋蹤，Cathy Lab 版。 |
