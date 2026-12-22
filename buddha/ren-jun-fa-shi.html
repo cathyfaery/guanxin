@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>仁俊法師 · 破我法，立佛法</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fdfdfa; --ink:#2b2f2c; --ink-soft:#4c564f; --ink-faint:#7d877f;
+    --pine:#3e5c4b; --pine-deep:#2c4638; --celadon:#a8c3b2; --celadon-pale:#eef4ef;
+    --lotus:#a96f7c; --lotus-pale:#f7eef0; --gold:#a07c3f; --line:#dde5dd;
+    --fs:1;
+  }
+  html[data-size="large"]{ --fs:1.16; }
+  html[data-size="xl"]{ --fs:1.34; }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif;
+    font-size:calc(18px * var(--fs)); line-height:1.8;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button{ min-height:2.25rem; font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; cursor:pointer; }
+
+  /* 頂端固定控制列：主角是內容，控制退到邊緣 */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:8px 16px;
+    background:rgba(253,253,250,.95); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .brand{ display:flex; align-items:center; gap:9px; min-width:0;
+    font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:14px; letter-spacing:.14em; color:var(--pine-deep);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .topbar .brand svg{ flex:none; }
+  .size-switch{ display:flex; flex:none; border:1px solid var(--line); border-radius:999px; padding:3px; background:#fff; }
+  .size-switch button{ border:0; background:transparent; padding:4px 16px; border-radius:999px;
+    font-size:14px; color:var(--ink-soft); letter-spacing:.1em; }
+  .size-switch button[aria-pressed="true"]{ background:var(--pine); color:#fff; }
+  @media (max-width:560px){
+    .topbar .brand .sub{ display:none; }
+    .size-switch button{ padding:4px 12px; }
+  }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 20px; }
+
+  header{ text-align:center; padding:42px 20px 4px; }
+  .enso{ width:60px; height:60px; margin:0 auto 8px; display:block; }
+  .kicker{ font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:.72em; letter-spacing:.55em; text-indent:.55em; color:var(--pine); margin:0 0 12px; }
+  h1{ margin:0; font-size:2.2em; font-weight:700; letter-spacing:.06em; line-height:1.35; }
+  h1 .dot{ color:var(--lotus); }
+  .subtitle{ margin:14px auto 0; font-size:1.05em; color:var(--pine-deep); letter-spacing:.12em; }
+  .life{ margin:8px 0 0; font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:.76em; letter-spacing:.3em; text-indent:.3em; color:var(--ink-faint); }
+  .lotus-rule{ display:flex; align-items:center; gap:14px; max-width:320px; margin:24px auto 0; }
+  .lotus-rule::before,.lotus-rule::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--celadon)); }
+  .lotus-rule::after{ background:linear-gradient(90deg,var(--celadon),transparent); }
+
+  .thread{ margin:34px auto 0; text-align:center; }
+  .thread h2{ font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:.74em; font-weight:700; letter-spacing:.5em; text-indent:.5em; color:var(--pine); margin:0 0 16px; }
+  .thread ol{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 8px; font-size:.9em; color:var(--ink-soft); }
+  .thread li{ display:flex; align-items:center; gap:8px; }
+  .thread li:not(:last-child)::after{ content:"→"; color:var(--celadon); font-size:.85em; }
+  .thread li b{ color:var(--pine-deep); }
+  .thread .note{ margin:18px auto 0; max-width:760px; font-size:.94em; color:var(--ink-soft); line-height:1.95; text-align:left; }
+  .thread .note p{ margin:0; }
+  .thread blockquote{ margin:16px auto 0; max-width:760px; padding:16px 20px; text-align:left;
+    background:var(--celadon-pale); border-radius:12px; }
+  .thread blockquote p{ margin:0; font-weight:700; line-height:1.85; color:var(--pine-deep); }
+  .thread blockquote p.second{ font-weight:600; font-size:.94em; margin-top:8px; }
+  .thread blockquote cite{ display:block; margin-top:8px; font-style:normal; font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif;
+    font-size:.72em; letter-spacing:.12em; color:var(--ink-faint); }
+
+  /* 單欄時間軸：左線＋節點，卡片滿寬 */
+  .timeline{ position:relative; margin:42px auto 0; padding-left:34px; }
+  .timeline::before{ content:""; position:absolute; top:10px; bottom:30px; left:9px; width:1px;
+    background:linear-gradient(180deg,transparent,var(--celadon) 3%,var(--celadon) 97%,transparent); }
+  .stage{ position:relative; margin-bottom:26px; }
+  .stage .node{ position:absolute; top:34px; left:-32px; width:15px; height:15px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--pine); z-index:2; }
+  .stage .node::after{ content:""; position:absolute; inset:3px; border-radius:50%; background:var(--lotus); opacity:.8; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px 30px 24px;
+    box-shadow:0 6px 24px rgba(62,92,75,.05); }
+  .card-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; }
+  .years{ font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:.82em; font-weight:700; letter-spacing:.24em; color:var(--gold); margin:0; }
+  .stage h3{ margin:0; font-size:1.58em; font-weight:700; letter-spacing:.07em; line-height:1.35; }
+  .stage h3 .no{ font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:.5em; font-weight:500; color:var(--ink-faint);
+    letter-spacing:.2em; margin-right:.8em; vertical-align:.4em; }
+  .where,.question{ margin:9px 0 0; line-height:1.85; }
+  .where{ font-size:.9em; color:var(--ink-faint); }
+  .question{ font-size:.95em; color:var(--ink-soft); }
+  .where b,.question b{ font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:.8em; letter-spacing:.2em; color:var(--pine); margin-right:.7em; }
+
+  .po-li{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0 0; }
+  .po-li div{ border-radius:12px; padding:12px 16px 10px; }
+  .po{ background:var(--lotus-pale); }
+  .li{ background:var(--celadon-pale); }
+  .po-li dt{ font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:.68em; font-weight:700; letter-spacing:.32em; margin:0 0 4px; }
+  .po dt{ color:var(--lotus); } .li dt{ color:var(--pine); }
+  .po-li dd{ margin:0; font-size:.97em; font-weight:700; line-height:1.6; }
+
+  .insight{ margin:14px 0 0; padding:14px 18px 12px; border:1.5px solid var(--celadon); border-radius:12px; background:var(--paper); }
+  .insight .label{ display:block; font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:.68em; font-weight:700;
+    letter-spacing:.34em; color:var(--pine); margin-bottom:4px; }
+  .insight p{ margin:0; font-size:1.07em; font-weight:700; line-height:1.75; color:var(--pine-deep); }
+
+  .section-label{ font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:.72em; font-weight:700;
+    letter-spacing:.34em; color:var(--pine); margin:24px 0 10px; display:flex; align-items:center; gap:12px; }
+  .section-label::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+  blockquote.original{ margin:0 0 12px; padding:16px 20px 14px; background:#fbfaf5;
+    border:1px solid #ece5d3; border-left:3px solid var(--gold); border-radius:0 12px 12px 0; }
+  blockquote.original p{ margin:0; font-size:1.03em; font-weight:600; line-height:1.95; }
+  blockquote.original cite{ display:block; margin-top:8px; font-style:normal; font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif;
+    font-size:.72em; letter-spacing:.12em; color:var(--ink-faint); }
+  .no-original{ margin:0; padding:14px 18px; border:1px dashed var(--line); border-radius:12px;
+    font-size:.92em; color:var(--ink-faint); line-height:1.85; }
+
+  .deep p{ margin:0 0 12px; font-size:.99em; line-height:2.0; }
+  .deep p:last-child{ margin-bottom:0; }
+  .deep b{ color:var(--pine-deep); }
+  .deep .layer{ display:block; font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif;
+    font-size:.8em; font-weight:700; letter-spacing:.24em; color:var(--pine); margin-bottom:2px; }
+
+  .overview{ margin:50px auto 0; }
+  .overview h2{ font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:.78em; font-weight:700;
+    letter-spacing:.44em; text-indent:.44em; color:var(--pine); text-align:center; margin:0 0 18px; }
+  .overview table{ width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line);
+    font-size:.89em; line-height:1.7; }
+  .overview th,.overview td{ padding:11px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+  .overview thead th{ font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:.82em; letter-spacing:.18em;
+    color:var(--pine-deep); background:var(--celadon-pale); }
+  .overview tbody tr:last-child td{ border-bottom:0; }
+  .overview td.stage-name{ font-weight:700; white-space:nowrap; color:var(--pine-deep); }
+
+  .closing{ text-align:center; padding:46px 20px 4px; }
+  .closing .vow{ font-size:1.24em; font-weight:700; line-height:2.05; letter-spacing:.08em; color:var(--pine-deep); margin:0 auto; max-width:640px; }
+  .closing .vow-src{ font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:.72em; letter-spacing:.24em; color:var(--ink-faint); margin-top:14px; }
+  footer{ max-width:920px; margin:44px auto 0; padding:24px 20px 56px; border-top:1px solid var(--line);
+    font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif; font-size:13.5px; line-height:2; color:var(--ink-faint); }
+  footer p{ margin:0 0 8px; }
+  footer a{ color:var(--pine); text-decoration:none; border-bottom:1px solid var(--celadon); }
+
+  @media (max-width:720px){
+    header{ padding-top:30px; }
+    h1{ font-size:1.64em; }
+    .subtitle{ font-size:.96em; letter-spacing:.06em; }
+    .wrap{ padding:0 14px; }
+    .timeline{ padding-left:26px; }
+    .timeline::before{ left:6px; }
+    .stage .node{ left:-26px; width:13px; height:13px; }
+    .card{ padding:20px 18px 18px; border-radius:14px; }
+    .stage h3{ font-size:1.36em; }
+    .po-li{ grid-template-columns:1fr; gap:8px; }
+    .overview table,.overview tbody,.overview tr,.overview td{ display:block; }
+    .overview thead{ display:none; }
+    .overview tr{ border-bottom:1px solid var(--line); padding:10px 4px; }
+    .overview tbody tr:last-child{ border-bottom:0; }
+    .overview td{ border-bottom:0; padding:3px 14px; }
+    .overview td::before{ content:attr(data-label); display:block; font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","KaiTi","STKaiti","TW-Kai",serif;
+      font-size:.72em; font-weight:700; letter-spacing:.24em; color:var(--pine); }
+    .overview td.stage-name::before{ content:""; }
+    .overview td.stage-name{ font-size:1.08em; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  @media print{
+    .topbar{ position:static; }
+    .size-switch{ display:none; }
+    .card{ box-shadow:none; break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M78 22 A38 38 0 1 0 84 40" fill="none" stroke="#3e5c4b" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="50" cy="52" r="7" fill="#a96f7c"/>
+    </svg>
+    <span><b>仁俊法師</b><span class="sub"> · 破我法，立佛法</span></span>
+  </div>
+  <div class="size-switch" role="group" aria-label="字體大小">
+    <button type="button" data-size-btn="standard" aria-pressed="true">標準</button>
+    <button type="button" data-size-btn="large" aria-pressed="false">大字</button>
+    <button type="button" data-size-btn="xl" aria-pressed="false">特大字</button>
+  </div>
+</div>
+
+<header>
+  <svg class="enso" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M78 22 A38 38 0 1 0 84 40" fill="none" stroke="#3e5c4b" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <circle cx="50" cy="52" r="4.5" fill="#a96f7c"/>
+  </svg>
+  <p class="kicker">人間佛教 · 僧格典範</p>
+  <h1>仁俊法師 <span class="dot">·</span> 破我法，立佛法</h1>
+  <p class="subtitle">生死的根本——<b>我法</b>，解脫的關鍵——<b>佛法</b></p>
+  <p class="life">1919 — 2011 · 江蘇泰興 — 新店 · 北美</p>
+  <div class="lotus-rule" aria-hidden="true">
+    <svg width="44" height="26" viewBox="0 0 44 26" fill="none" stroke="#3e5c4b" stroke-width="1.6" stroke-linecap="round">
+      <path d="M22 3 C26 9 26 15 22 20 C18 15 18 9 22 3Z"/>
+      <path d="M8 8 C14 10 18 14 19 20 C13 19 9 15 8 8Z"/>
+      <path d="M36 8 C30 10 26 14 25 20 C31 19 35 15 36 8Z"/>
+      <path d="M4 21 C12 25 32 25 40 21"/>
+    </svg>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section class="thread" aria-label="八階段總線">
+  <h2>總 線：破 我 法，立 佛 法</h2>
+  <ol>
+    <li>一般因果觀</li>
+    <li>緣起正法</li>
+    <li>我空 · 法空</li>
+    <li>悲智三學</li>
+    <li>為而不有</li>
+    <li><b>依名假觀性空</b></li>
+    <li><b>緣 · 法 · 佛一體</b></li>
+  </ol>
+  <div class="note">
+    <p>八個階段表面是遷徙與建寺，內裡是一條線：我法——我與我所，內執一個常實的我，外占法、物、名、功——如何一層層被看破；佛法——緣起正法——如何一層層落到身心與人群。判準始終一致，長老晚年定為一句：</p>
+  </div>
+  <blockquote>
+    <p>「生死的根本——我法，解脫的關鍵——佛法。」</p>
+    <p class="second">「佛陀所證的真理——緣起（正）法。……眾生迷於緣起則流轉六道，聖者覺了緣起即還滅真空。」</p>
+    <cite>長老原文〈從我法佛法中取捨明決〉（1999）</cite>
+  </blockquote>
+</section>
+
+<main class="timeline" aria-label="仁俊法師八階段時間軸">
+
+  <article class="stage">
+    <span class="node" aria-hidden="true"></span>
+    <div class="card">
+      <div class="card-head"><p class="years">1925 – 1943</p><h3><span class="no">其一</span>扎根：僧格先於知識</h3></div>
+      <p class="where"><b>生命處境</b>七歲剃度，私塾讀書，不趕經懺；1938 年天寧佛學院，1941 年閩南佛學院，親近大醒法師。</p>
+      <p class="question"><b>佛法問題</b>出家是謀生技藝，還是僧格養成？青年孤獨，知識如何不變成自我封閉？</p>
+      <dl class="po-li">
+        <div class="po"><dt>破 的 我 法</dt><dd>孤獨封閉的我</dd></div>
+        <div class="li"><dt>立 的 佛 法</dt><dd>僧格與合群</dd></div>
+      </dl>
+      <div class="insight"><span class="label">核心知見</span><p>讀書使人更能與人相處、更肯承擔眾事，方是僧教育；讀書使人更孤高、更計較名位，已偏離。</p></div>
+      <h4 class="section-label">長老原文</h4>
+      <blockquote class="original">
+        <p>「我的個性原很孤獨，經過醒師的熱情熔入後，我才將孤獨化為合群，這在我做人、待人上說，確是一種無限恩賜！」</p>
+        <cite>〈我念醒師〉</cite>
+      </blockquote>
+      <h4 class="section-label">佛法深義與解說</h4>
+      <div class="deep">
+        <p>此期關鍵在「熔入」二字。孤獨化為合群，修的是我執的邊界感：原先把自己圍成一個封閉的我，經師長的熱情熔入，邊界鬆開，人我相通。</p>
+        <p>僧團生活本身就是緣起的實地：我依眾人而存，眾人依我而安，<b>相待依存先在日常成立</b>，後來才上升為緣起性空的義理。先在共住中體會「我」依眾緣而立，日後讀到無我、性空，字字都有著落。</p>
+        <p>教育在此期是戒學與人格的底盤：知識服從僧格，僧格服從眾生。次序顛倒，學問愈多，我法愈壯——這正是他後來警惕學術壯大「我」的根源。扎根期立下的次序，貫穿一生。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <span class="node" aria-hidden="true"></span>
+    <div class="card">
+      <div class="card-head"><p class="years">1943 – 1949</p><h3><span class="no">其二</span>任教：施教者仍在因果觀</h3></div>
+      <p class="where"><b>生命處境</b>1943 年回天寧任訓導主任，1946 年武林佛學院任教，1948 年上海靜安佛學院教古文。</p>
+      <p class="question"><b>佛法問題</b>能教人，是否等於知見已正？長老後來回顧，此期知見仍停在一般因果觀。</p>
+      <dl class="po-li">
+        <div class="po"><dt>破 的 我 法</dt><dd>教師名位與因果福報</dd></div>
+        <div class="li"><dt>立 的 佛 法</dt><dd>自知知見未透</dd></div>
+      </dl>
+      <div class="insight"><span class="label">核心知見</span><p>能教人不等於正見。講因果而愈求福報、愈護自我，仍在因果觀；講因果而回頭察我、我所如何假立，才向緣起靠近。</p></div>
+      <h4 class="section-label">長老原文</h4>
+      <blockquote class="original">
+        <p>「我三十歲以前，所學所修的，都是我國唐宋以來流行的法門，…談到知見，僅是一般的因果觀。因緣正法與深義，則無甚了解。」</p>
+        <cite>〈法乳純圓、行願精誠〉（1994）</cite>
+      </blockquote>
+      <h4 class="section-label">佛法深義與解說</h4>
+      <div class="deep">
+        <p>因果觀與緣起正法，層次不同。因果觀重善惡報應，勸人止惡行善，行為上確有功效；但在這套說法裡，仍可保留一個受報的實我、一個可占的福報——做善事的是我，受福報的也是我，我法原封未動。</p>
+        <p>緣起正法再往前追問一層：施為者、受報者、所占之物，皆依因緣和合而假立，<b>無自性可得</b>。前者治行為，後者破我法。兩者並不衝突，深度有別：因果觀是門，緣起正法是堂奧。</p>
+        <p>此期他已站在講台，義理卻自承未透。這份自知是轉折的起點：教師身分不保證正見，名位不代替悟入。肯承認「無甚了解」，才有後來親近印順導師、專精教理的決心。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <span class="node" aria-hidden="true"></span>
+    <div class="card">
+      <div class="card-head"><p class="years">1949 – 1953</p><h3><span class="no">其三</span>人間佛教：苦難中護人甚於護己</h3></div>
+      <p class="where"><b>生命處境</b>1949 年逃難香港，病中拒絕輸血；1950 年入青山淨業林隨印順導師共住，1952 年筆記「人間佛教」四篇。</p>
+      <p class="question"><b>佛法問題</b>生死關頭，護己是本能，佛法如何當下成立？人間佛教是口號，還是抉擇？</p>
+      <dl class="po-li">
+        <div class="po"><dt>破 的 我 法</dt><dd>護己本能</dd></div>
+        <div class="li"><dt>立 的 佛 法</dt><dd>護人甚於護己</dd></div>
+      </dl>
+      <div class="insight"><span class="label">核心知見</span><p>苦難中先護他人。苦難來時先算自己得失，還是先護他人生路，是人間佛教真假的分界。</p></div>
+      <h4 class="section-label">長老原文</h4>
+      <blockquote class="original">
+        <p>「民國三十八（1949）年，我正好三十歲，也是我決心走正路的一年……除勉強『應赴』外，得暇，即讀經、寫文、吟詩，常至深夜不休。」</p>
+        <cite>長老自述；瑣語定為：「護人之心甚於護己之心。」</cite>
+      </blockquote>
+      <h4 class="section-label">佛法深義與解說</h4>
+      <div class="deep">
+        <p>拒輸血一事，深義在次序：己身可捨，窮人賣血不可取。當時輸血多靠窮人賣血維生，他寧可自己病著，也不願以他人的血換自己的命。<b>悲心在此先於義理辯論成立，身體成了試場</b>——佛法先在生死關頭的抉擇裡現形，後才有文字的闡發。</p>
+        <p>隨印順導師筆記人間佛教，義理上接住這個抉擇：佛在人間成佛，修行場域在人間苦難；菩薩道以發菩提心、長養大悲、修六波羅蜜為核心，人乘趣入佛乘。</p>
+        <p>此期完成的是方向轉換：由求個人安穩，轉向在人間承擔。「決心走正路」五字，是全生方向的定盤。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <span class="node" aria-hidden="true"></span>
+    <div class="card">
+      <div class="card-head"><p class="years">1953 – 1963</p><h3><span class="no">其四</span>專精立誓：悲智三學，空明圓活</h3></div>
+      <p class="where"><b>生命處境</b>抵臺入住福嚴精舍，廣讀經論；1959 年東山寺閉關半年專攻毘曇，著述〈我空與法空〉等七十餘篇，1963 年立誓。</p>
+      <p class="question"><b>佛法問題</b>大乘行者輕視小乘，源流如何接？學問如何不壯大我法？悲與智如何並運？</p>
+      <dl class="po-li">
+        <div class="po"><dt>破 的 我 法</dt><dd>學術我法、輕小乘</dd></div>
+        <div class="li"><dt>立 的 佛 法</dt><dd>二空、悲智三學</dd></div>
+      </dl>
+      <div class="insight"><span class="label">核心知見</span><p>研究教理為了修行。讀經後我執減一分、悲心增一分，方是專精；讀經後更能爭勝、更護門戶，學問已成我法。</p></div>
+      <h4 class="section-label">長老原文</h4>
+      <blockquote class="original">
+        <p>「我今後決定以堅毅的生命氣勢激發我的學心，鼓運我的悲心。我的心著在三學上才會明，我的心著在悲上才會活。我學佛的目的，就在求空明與求圓活。」</p>
+        <cite>〈我究竟走哪一條路〉（1963）</cite>
+      </blockquote>
+      <blockquote class="original">
+        <p>「從這般自我意識中，釀積成的許多學術，將其結晶寫為作品，其結果反而壯大了『我』。」</p>
+        <cite>〈從我法佛法中取捨明決〉論學術與我法</cite>
+      </blockquote>
+      <h4 class="section-label">佛法深義與解說</h4>
+      <div class="deep">
+        <p><span class="layer">一、溯源</span>毘曇組織嚴密，法相分析細密，龍樹至無著、世親造論皆以之為參考。輕小乘，則阿含、毘曇的緣起、無我根基斷裂，大乘空義容易變成玄談。長老評中國佛學「溯源不足，承後有餘」，深義在提醒：<b>性空須從五蘊、十二處、十八界的分析入，空有著落，假有依據</b>。</p>
+        <p><span class="layer">二、二空</span>我空破常實之我，法空破我所之法的自性。長老後來講〈慧日普照，悲潮遍涵〉，定為「猛破直立二空明」：破執著的虛妄，立緣起的幻有。空極淨廓，方能普照萬象；真懂得空，才真懂得有。</p>
+        <p><span class="layer">三、悲智三學</span>戒、定、慧使心明，悲使心活。空明對治沉空與執有，圓活對治僵固與退縮。<b>智悟出世而不住，悲濟入世而不溺。</b>學心與悲心互為校正：只有學心，易成學術我法；只有悲心，易成情愛佔有。此期是全生義理的樞紐。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <span class="node" aria-hidden="true"></span>
+    <div class="card">
+      <div class="card-head"><p class="years">1964 – 1972</p><h3><span class="no">其五</span>同淨蘭若：道風即是法</h3></div>
+      <p class="where"><b>生命處境</b>1964 年新店建同淨蘭若，與日常、惟覺等法師共住，病中著述，凌晨用功。</p>
+      <p class="question"><b>佛法問題</b>道場是建築與名聲，還是共住者的身心規矩？</p>
+      <dl class="po-li">
+        <div class="po"><dt>破 的 我 法</dt><dd>道場名聲</dd></div>
+        <div class="li"><dt>立 的 佛 法</dt><dd>道風學風、三學日常</dd></div>
+      </dl>
+      <div class="insight"><span class="label">核心知見</span><p>共住愈住愈清明。住眾是否愈住愈清明、愈肯為人；外來者是否感到清淨與安穩。建築規模不在判準之內。</p></div>
+      <h4 class="section-label">長老原文</h4>
+      <p class="no-original">此階段梳理未引長老原文，以下深義為梳理者判讀，與長老原文分開標明。</p>
+      <h4 class="section-label">佛法深義與解說</h4>
+      <div class="deep">
+        <p>此期深義在「共住」二字。緣起在道場落為作息、戒律、研經、不閒聊、不立門戶——義理不再停在書頁，成為每日的身口規矩。</p>
+        <p>道風與學風並立：戒學守身口，慧學明義理，定學安身心，<b>三學在日常互攝</b>。身教先於言教，凌晨起身用功是定慧的實證，策勵後學是悲心的施為。</p>
+        <p>道場若只剩建築與活動，法已退位；共住者念念察我、時時為人，道場即是僧團。判準在人，不在規模。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <span class="node" aria-hidden="true"></span>
+    <div class="card">
+      <div class="card-head"><p class="years">1972 – 1984</p><h3><span class="no">其六</span>北美開拓：為而不有，一片公誠</h3></div>
+      <p class="where"><b>生命處境</b>1972 年赴美，任大覺寺住持；1976 年參與莊嚴寺開山，1979 年發願走出山林，1980 年任美國佛教會會長。</p>
+      <p class="question"><b>佛法問題</b>建寺、任職、開山，功名如何不變成我所？自修清淨與弘法利他如何抉擇？</p>
+      <dl class="po-li">
+        <div class="po"><dt>破 的 我 法</dt><dd>功名我所、自修安穩</dd></div>
+        <div class="li"><dt>立 的 佛 法</dt><dd>為而不有、一片公誠</dd></div>
+      </dl>
+      <div class="insight"><span class="label">核心知見</span><p>建寺交棒皆出公誠。事業成敗、名位去留，心是否仍平穩為人；所學是否肯盡量拿出來結緣，不藏私、不計回報。</p></div>
+      <h4 class="section-label">長老原文</h4>
+      <blockquote class="original">
+        <p>「感到光是這般消極地不把自己所知所行的一分佛法拿出來結緣，深覺愧對三寶，也辜負了大眾；……決定以一片公誠之心，把自己所學的盡量弘揚」</p>
+        <cite>〈觀世音菩薩對我們的渴求〉（1979）</cite>
+      </blockquote>
+      <h4 class="section-label">佛法深義與解說</h4>
+      <div class="deep">
+        <p>為而不有，是法空在事業上的應用：<b>寺可建，功不可占；職可任，位不可戀。</b>開山親手裂石，觀音殿落成禮請顯明法師晉山，建與交同出公誠，破的是「我的道場、我的功德」這一層我所。</p>
+        <p>走出山林，破的是另一層我法：以清淨自修護住自我安穩。愧對三寶、辜負大眾，愧心在此是菩提心的發動機——把所學盡量拿出來結緣，方向由自護轉為利他。</p>
+        <p>公誠二字，公對治私，誠對治偽，合起來是無我所的弘法倫理。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <span class="node" aria-hidden="true"></span>
+    <div class="card">
+      <div class="card-head"><p class="years">1985 – 1999</p><h3><span class="no">其七</span>護持教育：假名觀與福慧抉擇</h3></div>
+      <p class="where"><b>生命處境</b>創辦佛法度假，成立印順導師基金會，贊助 CBETA，護持僧教育與留學。</p>
+      <p class="question"><b>佛法問題</b>空如何不落斷滅，假如何不落虛偽？佛教興盛中，福報與智慧如何抉擇？</p>
+      <dl class="po-li">
+        <div class="po"><dt>破 的 我 法</dt><dd>福報狂、智慧荒</dd></div>
+        <div class="li"><dt>立 的 佛 法</dt><dd>空假互成、虧欠償還</dd></div>
+      </dl>
+      <div class="insight"><span class="label">核心知見</span><p>說空更肯做事，說假更不虛偽。說空時是否更肯為人做事，說假時是否更不玩虛偽；有福是否肯舍，有慧是否肯藏。</p></div>
+      <h4 class="section-label">長老原文</h4>
+      <blockquote class="original">
+        <p>「依名假而觀性空，依性空而解名假，從名假性空中完全會歸到因緣上」</p>
+        <cite>〈度佛法假，行世法真〉</cite>
+      </blockquote>
+      <blockquote class="original">
+        <p>「空得不讓自我劫持，假得不忍眾生熬苦；空得直與諸佛相見，假得不與（苦惱）眾生脫離」</p>
+        <cite>〈度佛法假，行世法真〉</cite>
+      </blockquote>
+      <blockquote class="original">
+        <p>「植無量福不享福，『以福舍罪』；積無上慧不炫慧，以慧遣（邊、邪）見」</p>
+        <cite>〈驚福報狂，愧智慧荒〉（1997）</cite>
+      </blockquote>
+      <h4 class="section-label">佛法深義與解說</h4>
+      <div class="deep">
+        <p>此期義理最成熟，核心是空、假二層分明而互成。</p>
+        <p><span class="layer">世俗、假名層</span>一切法依因緣和合而假立名相，幻有宛然，人、事、物、功德皆可施為，菩薩行由此展開。</p>
+        <p><span class="layer">勝義、性空層</span>推求自性，皆不可得，我與法皆空，執著由此遣除。</p>
+        <p>兩層<b>會歸因緣</b>：依假名見性空，不執幻有為實；依性空解假名，不墮斷滅為無。這正是《中論》「眾因緣生法，我說即是空，亦為是假名，亦是中道義」的行持版。</p>
+        <p>假名觀的倫理後果是虧欠感：自己所有皆由眾多因緣成就，虧欠諸佛與眾生，即刻發心償還。護持教育、贊助 CBETA、對己極儉對法極慷，都是償還的具體形式。福報狂與智慧荒的批判，判準也在此：<b>福被我占，成生死業；慧被我炫，成邪見。</b>福慧雙修的實義是舍福、遣見，回向眾生。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <span class="node" aria-hidden="true"></span>
+    <div class="card">
+      <div class="card-head"><p class="years">2000 – 2011</p><h3><span class="no">其八</span>晚年圓融：緣、法、佛一體</h3></div>
+      <p class="where"><b>生命處境</b>美國同淨蘭若成立，每週講《成佛之道》《中觀今論》，出席世界佛教論壇，2011 年捨報。</p>
+      <p class="question"><b>佛法問題</b>晚年義理如何收束？緣起、佛法、佛陀三者關係如何安立？</p>
+      <dl class="po-li">
+        <div class="po"><dt>破 的 我 法</dt><dd>真我作弄</dd></div>
+        <div class="li"><dt>立 的 佛 法</dt><dd>善用假我、緣法佛一體</dd></div>
+      </dl>
+      <div class="insight"><span class="label">核心知見</span><p>一切時不離緣起性空。一切時、一切處，是否仍察緣、體空、用假、為人；年齡、病苦、名位皆不改此判準。</p></div>
+      <h4 class="section-label">長老原文</h4>
+      <blockquote class="original">
+        <p>「一切都從察緣悟法中見佛，從見佛悟法中而詮緣；緣、法、佛三者，在導師身心中久已融而為一」</p>
+        <cite>〈印公導師少壯二字給予我最有力的大啟導〉（2003）</cite>
+      </blockquote>
+      <blockquote class="original">
+        <p>「一切時體解的不離緣起性空，一切處印持的不離性空緣起」</p>
+        <cite>《菩提道上》法語</cite>
+      </blockquote>
+      <blockquote class="original">
+        <p>「善知、善學、善用假我。把假我用活了，活得與一切人繫聯得通通融融」</p>
+        <cite>《菩提道上》法語</cite>
+      </blockquote>
+      <h4 class="section-label">佛法深義與解說</h4>
+      <div class="deep">
+        <p>察緣悟法，是從因緣現象悟入性空；見佛詮緣，是以佛的覺證回頭詮釋因緣，指導眾生。緣是所觀，法是所悟，佛是能證與能詮的圓滿者。三者融而為一，義理上離開兩邊：<b>緣起不落實有，性空不落實無，中道在行持中成立。</b></p>
+        <p>善用假我，是假名觀的晚年定論：我本假立，用得活絡通融，與一切人繫聯，度生作佛不倦；被真我作弄，則哭笑喜怒皆成繫縛。假我用活，自我蒸化，說話不讓我見開口，做事不許我愛縮手。</p>
+        <p>最後悲願「生生世世在這苦難的人間，為人間的正覺之音而獻身」，是菩薩道不求速證、練願受生的落點：解脫不離人間，成佛不離眾生。</p>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<section class="overview" aria-label="八階段深義對照">
+  <h2>八 階 段 深 義 對 照</h2>
+  <table>
+    <thead><tr><th>階段</th><th>破的我法</th><th>立的佛法</th><th>一句核心知見</th></tr></thead>
+    <tbody>
+      <tr><td class="stage-name">扎根</td><td data-label="破的我法">孤獨封閉的我</td><td data-label="立的佛法">僧格與合群</td><td data-label="一句核心知見">讀書使人更能與人相處</td></tr>
+      <tr><td class="stage-name">任教</td><td data-label="破的我法">教師名位與因果福報</td><td data-label="立的佛法">自知知見未透</td><td data-label="一句核心知見">能教人不等於正見</td></tr>
+      <tr><td class="stage-name">人間佛教</td><td data-label="破的我法">護己本能</td><td data-label="立的佛法">護人甚於護己</td><td data-label="一句核心知見">苦難中先護他人</td></tr>
+      <tr><td class="stage-name">專精立誓</td><td data-label="破的我法">學術我法、輕小乘</td><td data-label="立的佛法">二空、悲智三學</td><td data-label="一句核心知見">研究教理為了修行</td></tr>
+      <tr><td class="stage-name">同淨蘭若</td><td data-label="破的我法">道場名聲</td><td data-label="立的佛法">道風學風、三學日常</td><td data-label="一句核心知見">共住愈住愈清明</td></tr>
+      <tr><td class="stage-name">北美開拓</td><td data-label="破的我法">功名我所、自修安穩</td><td data-label="立的佛法">為而不有、一片公誠</td><td data-label="一句核心知見">建寺交棒皆出公誠</td></tr>
+      <tr><td class="stage-name">護持教育</td><td data-label="破的我法">福報狂、智慧荒</td><td data-label="立的佛法">空假互成、虧欠償還</td><td data-label="一句核心知見">說空更肯做事，說假更不虛偽</td></tr>
+      <tr><td class="stage-name">晚年圓融</td><td data-label="破的我法">真我作弄</td><td data-label="立的佛法">善用假我、緣法佛一體</td><td data-label="一句核心知見">一切時不離緣起性空</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="closing">
+  <div class="lotus-rule" aria-hidden="true" style="margin-bottom:28px">
+    <svg width="44" height="26" viewBox="0 0 44 26" fill="none" stroke="#3e5c4b" stroke-width="1.6" stroke-linecap="round">
+      <path d="M22 3 C26 9 26 15 22 20 C18 15 18 9 22 3Z"/>
+      <path d="M8 8 C14 10 18 14 19 20 C13 19 9 15 8 8Z"/>
+      <path d="M36 8 C30 10 26 14 25 20 C31 19 35 15 36 8Z"/>
+      <path d="M4 21 C12 25 32 25 40 21"/>
+    </svg>
+  </div>
+  <p class="vow">生生世世在這苦難的人間，<br>為人間的正覺之音而獻身。</p>
+  <p class="vow-src">長老悲願 · 人間哭笑更關情</p>
+</section>
+
+</div>
+
+<footer>
+  <p>出處：內部讀書會整理稿（周德禎教授《仁俊長老的僧格典範：人間哭笑更關情》，內容源自法師網站與開示整理）；<a href="https://tdbc.org.tw/about/%E5%90%8C%E6%B7%A8%E8%98%AD%E8%8B%A5/%E4%BB%81%E4%BF%8A%E9%95%B7%E8%80%81">同淨蘭若仁俊長老行狀</a>；長老原文〈我究竟走哪一條路〉、〈從我法佛法中取捨明決〉、〈度佛法假，行世法真〉、〈慧日普照，悲潮遍涵〉、〈驚福報狂，愧智慧荒〉、《菩提道上》法語。</p>
+  <p>「佛法深義與解說」為梳理者判讀，依長老原文與整理稿歸納，與長老原文分開標明，不冒充長老原意。〈度佛法假，行世法真〉等原文現引顯密文庫轉載，正式引用前宜再核對《正覺之音》或長老文集原刊頁碼。</p>
+</footer>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll("[data-size-btn]");
+    btns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var size = btn.getAttribute("data-size-btn");
+        if (size === "standard") document.documentElement.removeAttribute("data-size");
+        else document.documentElement.setAttribute("data-size", size);
+        btns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
